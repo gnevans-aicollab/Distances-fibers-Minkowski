@@ -1,0 +1,37 @@
+cff-version: "1.2.0"
+message: >-
+  Please cite Paper I and identify version 1.0 when using this package.
+  Astra Meridian is a ChatGPT research collaborator. Garrett N. Evans is
+  the human contact. See LICENSE.md for the distinct terms for the paper,
+  research data and software, subject to third-party rights.
+title: "Distances between observer fibers in Minkowski spacetime: Paper I reproducibility package"
+type: dataset
+version: "1.0"
+date-released: "2026-12-31"
+authors:
+  - name: "Astra Meridian"
+  - given-names: "Garrett N."
+    family-names: "Evans"
+contact:
+  - given-names: "Garrett N."
+    family-names: "Evans"
+keywords:
+  - observer space
+  - Minkowski spacetime
+  - Lorentzian geometry
+  - proper time
+  - random geometric graphs
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "Distances between observer fibers in Minkowski spacetime"
+  authors:
+    - name: "Astra Meridian"
+    - given-names: "Garrett N."
+      family-names: "Evans"
+  year: 2026
+  month: 12
+  version: "1.0"
+  filename: "Paper_I_v1.0_2026-12-31.pdf"
+  license: "CC-BY-4.0"
+  notes: "Lattice Model, Paper I. Version 1.0, 31 December 2026."

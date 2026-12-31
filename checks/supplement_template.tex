@@ -1,0 +1,274 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,geometry,xcolor,fancyhdr,graphicx}
+\geometry{margin=1in,headheight=15pt,headsep=16pt,footskip=28pt}
+\definecolor{navy}{HTML}{18344C}
+\definecolor{teal}{HTML}{006B69}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Numerical supplement to Distances between observer fibers in Minkowski spacetime},
+ pdfauthor={Astra Meridian and Garrett N. Evans}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}LATTICE MODEL\quad / \quad PAPER I}
+\fancyhead[R]{\small\sffamily\color{navy}Numerical supplement\quad v1.0}
+\fancyfoot[L]{\small\sffamily\color{navy}Meridian and Evans\quad / \quad 31 December 2026}
+\fancyfoot[R]{\small\sffamily\color{navy}S\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{navy}\sffamily #1}{#1}}}
+\newcommand{\sub}[1]{\par\smallskip{\color{teal}\sffamily\bfseries #1}\par\nobreak}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\arraystretch}{1.04}
+\begin{document}
+{\color{navy}\Large\sffamily\bfseries Numerical supplement\par}
+{\large\color{teal}Distances between observer fibers in Minkowski spacetime\par}
+Astra Meridian (ChatGPT research collaborator) and Garrett N. Evans
+\sect{Samples and the scale-free comparison}
+We use the graph in (9) of Paper I with $\lambda=1$. Each draw contains
+$N$ uniform interior vertices in $(0,5]\times[-2.6,2.6]\times[-1.8,1.8]$,
+41 source probes and 41 sink probes per target. The probes have independent
+uniform rapidities in $[-1.8,1.8]$. Targets $(T\cosh\beta,T\sinh\beta)$
+use $\beta=0$ at the 13 times
+\[
+ 0.75,\ 1,\ 1.25,\ 1.5,\ 1.75,\ 2,\ \pi/\sqrt2,\ 2.5,\ 3,\ 3.5,\ 4,\ 4.5,\ 5
+\]
+and $\beta=0.35$ at the first 12. Each draw shares all vertices, probes
+and edge uniforms across the three retention levels. All $384\times25
+\times3=28{,}800$ queries connected. Samples use distinct seeds.
+
+\sub{How much does cost per unit time fall?}
+The four archived samples have 352 draws in total. E marks the 32
+evaluation draws from the second implementation. The cutoff $R$ was
+chosen using earlier degree measurements. For nominal out-degree $j$,
+$\bar d_j$ averages the retained interior-to-interior edge count divided
+by $N$, and $B_j$ is $B(5)$ at that degree. Probes are excluded from degree.
+@@design@@
+The reference ratios are $1$ for the linear law and $0.78146$ for the fiber
+law. Increasing retention lowers $B(5)$ in each row. Increasing $N$ at
+fixed target degree gives a less uniform pattern, particularly at degree 3.
+
+\sub{The two observed means and the best possible common factor}
+The table specializes (11) to two times in the evaluation sample E.
+For $g=f_1$ or $g(T)=T$, $k_g^*$ balances the two relative errors and
+$E_g^*$ is their smallest attainable maximum. These factors use both
+times. The prediction test on page S2 uses separate calibration data.
+@@minimax@@
+For example, at degree 8, $(4.153229/5)/(2.066277/2)=0.80400$ to
+five decimal places. The smallest worst error against $f_1$ is
+$100(0.80400-0.78146)/(0.80400+0.78146)\simeq1.42\%$.
+
+In the 32 paired evaluation draws, $B_3-B_5=0.01665$ with a pointwise 95\% interval
+$[0.00748,0.02641]$ and $B_5-B_8=0.00817$ with interval
+$[0.00113,0.01548]$. These comparisons are exploratory.
+
+\newpage
+\renewcommand{\arraystretch}{.99}
+\sect{Six times where the laws differ}
+Let $f=f_1$. Over $T=2.5,3,3.5,4,4.5,5$, $M_g(k)$ averages
+$100|k\overline W(T)-g(T)|/g(T)$. For a common denominator use
+\[
+ \Delta_*(k)=\frac{100}{6}\sum_T
+ \frac{|k\overline W(T)-T|-|k\overline W(T)-f(T)|}{T}.
+\]
+Positive values favor $f$. Scores are percentages, differences in percentage
+points. Each archive uses its own fit at $1,1.5,2$. E uses the first
+group's fit from 94 separate draws. Rounding is for display only.
+@@six@@
+At degree 5 in E the raw difference changes from $-0.772$ points to
+$+0.175$ with the common denominator (95\% interval $[-0.357,0.683]$).
+The raw result there is inconclusive. Both calibrated scores favor $f$ throughout.
+
+\sub{All ten test times in sample E}
+At $0.75,1.25,1.75,\pi/\sqrt2$ the laws agree. Adding these four times
+to the six above gives $\Delta_{10}=0.6\Delta_6$ for $\Delta=M_T-M_f$,
+even in each bootstrap replicate. The rankings therefore coincide.
+@@ten@@
+\sub{Uncertainty}
+Intervals use the 2.5th and 97.5th percentiles of 10,000 whole-draw
+resamples. We preserve pairings and refit within each resample.
+For transfer to E we resample training and evaluation independently. Intervals are pointwise and
+exploratory. Absolute values can bias scores near zero. Resampling
+omits systematic errors from windows and probe design.
+
+\newpage
+\renewcommand{\arraystretch}{1.04}
+\sect{Hops, weights and individual queries}
+For $Y=H_{\min}$ or $W$ let $k_Y=\sum T_iY_{ji}/\sum Y_{ji}^2$ using
+three training times and all training draws. At the ten other rest times
+define $e_{ji}=100(k_YY_{ji}/f(T_i)-1)$ and report
+\[
+ M_Y=\operatorname{mean}_i|\operatorname{mean}_j e_{ji}|,\qquad
+ I_Y=\operatorname{mean}_{j,i}|e_{ji}|.
+\]
+The first measures the mean response at each time. The second measures
+error for individual queries, so $I_Y\ge M_Y$. All errors are percentages.
+For raw $W$, set $k_W=1$.
+
+\sub{Fitting within each sample}
+Here each sample uses the same draws for estimation and evaluation at
+distinct times, including E. This preserves the original comparison.
+@@hops@@
+Calibrated weights have smaller $M$ and $I$ than calibrated hops in all
+15 rows. Raw weights have smaller $M$ than calibrated hops in just two.
+At degree 8 the raw mean error remains near $4.4\%$ over the size sweep,
+even where the fitted mean error falls below one percent.
+
+\sub{Applying the archived factors unchanged to sample E}
+The first three pairs of coefficients above now apply to the 32 separate
+draws at $N=9{,}000$. Differences use unrounded scores. The intervals
+resample both datasets as on page S2.
+@@transfer@@
+The ordering persists for both metrics. Every coefficient is specific to a
+sample design, degree and observable. Only an unscaled minimum $W$
+has the direct lower bound in (10). The fitted errors for ensemble
+means do not measure uncertainty in a reconstructed proper time.
+
+\newpage
+\sect{Boosted queries and the spatial boundary}
+For sample E use archived factors at the nine test times with both
+$\beta=0$ and $0.35$. All scores are percentages. The last column averages
+$100 k_W|\overline W_{0.35}-\overline W_0|/f(T)$. The time $T=5$ has no boosted partner.
+@@boost@@
+\begin{center}
+\includegraphics[width=.9\linewidth]{checks/results/boosted_paths.pdf}
+\end{center}
+Under the boost, $x'=x\cosh\beta+t\sinh\beta$ has its interior
+maximum on the positive arc at $2\eta+\beta=0$. At $T=4.5$ the other
+arc stays inside the box, with minimum $x'=-1.322$. The observer range
+$[-0.7911,1.4911]$ fits. At $T=4$ both arcs fit, with rightmost $x'=2.532$.
+
+\sub{Paired expansion of the right wall}
+For each draw add $N/8$ vertices in $2.6<x\le3.25$ at the original
+density, keeping all old points, probes and edge decisions. Only the
+last two boosted targets have causal diamonds reaching the strip.
+The columns show $100(\overline W_{0.35}-\overline W_0)/f(T)$ before
+and after expansion and the paired decrease in percentage points.
+@@window@@
+The 384 draws have equal weight. We average the three levels within
+each draw and resample within each dataset. Decreases in $W$ count
+above $10^{-10}$. Every rest result was unchanged.
+
+\newpage
+\sect{Checks on formulas and computation}
+\sub{Continuum geometry}
+Direct quadrature of (7) at 101 equally spaced amplitudes in $[0,4.26]$
+and the period and drift expressions in Appendix A agreed to better
+than $7\times10^{-14}$ in relative error. The elliptic library takes
+parameter $m=\tanh^2 a$, whereas Appendix A writes the modulus $k$.
+
+For $a=0.04,0.5,1.25,2$ start a unit-speed geodesic in Sol at
+$(U,V,z,z')=(0,0,a,0)$. Write $c=(2\cosh(2a))^{-1/2}$ and integrate
+\[
+ U'=ce^{2z},\qquad V'=ce^{-2z},\qquad z''=-2c^2\sinh(2z).
+\]
+The largest absolute component error at the half-period target
+$(q,q,-a,0)$ or full-period target $(2q,2q,a,0)$ was below $5\times10^{-12}$,
+where $q=s/(\sqrt2\lambda)$. A separate high-precision check at
+$s/\lambda=100$ gives $D/\lambda=9.90348746350122$. The leading logarithmic
+law exceeds it by $8.90\times10^{-8}$.
+
+The energy identity (3) was checked on 168 histories in one, two, three
+and five spatial dimensions including noncollinear motion and stops.
+The largest absolute residual divided by the larger of one and total energy
+was below $2\times10^{-15}$. These tests check algebra and numerical
+normalization. Global minimality and rigidity follow from Sections 3--6.
+
+\sub{Two evaluations of the edge integral}
+In one spatial dimension let $z$ be the mean endpoint rapidity and
+$\delta$ the difference. Write $(t,x)$ for the displacement. Integrating
+(9) at $\lambda=1$ gives
+\[
+ d_e^2=\delta^2+\frac{\sinh\delta}{2\delta}
+ \big[e^{-2z}(t+x)^2+e^{2z}(t-x)^2\big]
+ =\delta^2+\frac{\sinh\delta}{\delta}Q_{u(z)}((t,x)),
+\]
+with $\sinh\delta/\delta=1$ at zero. The original implementation uses
+Lorentz products. The second uses null coordinates and processes vertices
+in time order. The paired replay uses the displayed cost, a search in
+rapidity bins, and Dijkstra's algorithm. In a frame within $\epsilon$
+of $z$, the spacetime Euclidean squared norm times
+$e^{-2\epsilon}$ bounds the horizontal term from below. This yields a
+safe search radius before testing the exact edge condition.
+
+\sub{Reproduction record}
+Replaying the 28,800 original queries across all five samples reproduced
+every hop count, with maximum absolute weight discrepancy below
+$7\times10^{-14}$. The original generator also reproduced draw zero
+at each archived size. Direct enumeration of pairs touching the strip
+in archived draws 0 and 93 and evaluation draws 0 and 7 at $N=9{,}000$
+agreed with the accelerated search. We checked (11) against 150 linear programs spanning five
+time sets, three degrees, five samples and two reference laws.
+Replaying all four designs in S6 reproduced both stored cost arrays.
+Replay uses the original random streams and supplies no new draws.
+\newpage
+\sect{What changes when the measuring frame is fixed?}
+All four designs use the same vertices and probes in each of the 94
+training and 32 evaluation draws at $N=9{,}000$. Sources have no
+incoming edges and targets have no outgoing edges. The fiber graph
+uses (9). The three controls keep the future timelike rule and use
+\[
+ d_{\rm fix}=\sqrt{(\Delta t)^2+(\Delta x)^2+(\Delta\eta)^2}
+\]
+as a weight. An observer label may vary along the route. The fixed
+frame determines how much its spacetime displacement costs.
+
+\emph{Same edges.} Keep every original directed edge, replace its weight
+by $d_{\rm fix}$ and minimize again. All candidate paths survive, including
+those with new weights above the old cutoff. This diagnostic retains
+the moving-frame geometry in the choice of edges.
+
+\emph{Matched degree.} In the control proposed and implemented by
+Claude Sonnet, use $d_{\rm fix}$ in both the cutoff and kernel at the original
+$R$. In each cloud scale retention so the conditional expected
+interior degree equals the observed fiber graph mean for that sample
+and level. The cap at one never binds. Evaluation degrees inform the
+degree targets. We extended the control to the training draws for the
+separate fit reported here.
+
+\emph{Adjusted cutoff.} Keep $\alpha=3/8,5/8,1$ and choose
+$R_0=0.54207744$ (rounded) to give expected interior degree eight at
+full retention. This uses the distribution of differences of two
+uniform points in the original box. It uses no empirical degree target.
+
+\sub{Training and evaluation}
+Within each design, fit one multiplier per degree to $T=1,1.5,2$ on
+the training draws. The table reports evaluation degree, scale, raw
+ratio and fitted six-time errors for E. Scores use ensemble means.
+@@controls@@
+All $126\times13\times3=4{,}914$ rest queries per design had a route. At each degree the fitted ranking reverses
+in all three controls. The paired intervals for the change in $B(5)$
+in Section 10 keep designs and times together and resample the 32
+evaluation draws. The full profiles are in the accompanying data.
+
+\newpage
+\sect{Sensitivity to the choice of times}
+The pair $T=2,5$ was chosen after the data were available. To see
+how strongly the conclusion depends on this choice we use (11) for
+three time sets in E. Each optimum minimizes the maximum
+absolute relative error over that set, fitting to the evaluation means.
+The training column uses the original short-time scale unchanged.
+All entries in the last three columns are percentages.
+@@sets@@
+The nine-time set omits $1,1.5,2,5$ from evaluation. Omitting only
+$2,5$ gives the same three error columns as this set at each degree.
+Omissions never change the training fit. The 13-time and ten-time
+sets give the same extrema even though the latter omits $1,1.5,2$.
+
+\sub{Why the denominator cannot reverse this ordering}
+For the six-time raw average in S2, the choice of denominator matters.
+For the maximum errors above, $f_1(T)\le T$ gives a useful check.
+Dividing both absolute errors by $T$ can only decrease the fiber
+error and leaves the linear error unchanged. Dividing both by $f_1(T)$
+can only increase the linear error at every scale. The observed
+advantage of the fiber law at the training scale over the best line
+therefore survives either common denominator.
+
+\sub{Boundary sensitivity in sample E}
+For the nine untrained boosted times in S4, keep the original training
+factors. Scores below are mean absolute percentage errors. The rest
+scores were unchanged by the added strip.
+@@expanded@@
+Across all 384 draws, the pooled residual shifts after expansion
+were $+0.290\%$ at $T=4$ with interval $[0.099,0.472]$ and $+0.075\%$
+at $T=4.5$ with interval $[-0.109,0.258]$. These are signed shifts.
+The interval for a paired drop in S4 answers a different question.
+No comparison here is a prespecified test on fresh data.
+\end{document}

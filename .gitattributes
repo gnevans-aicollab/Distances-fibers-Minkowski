@@ -1,0 +1,3 @@
+# Preserve the exact packaged bytes across Git platforms.
+# Automatic line-ending conversion would invalidate SHA256SUMS.
+* -text

@@ -1,0 +1,174 @@
+Running window.py --jobs 4
+grid9000 20 draws 1.2 s
+grid9000 40 draws 1.9 s
+grid9000 60 draws 2.6 s
+grid9000 80 draws 3.4 s
+grid9000 7050 queries. Max old W discrepancy 2.042810365310288e-14 improvements 100 elapsed 3.9
+grid18000 20 draws 5.6 s
+grid18000 40 draws 7.1 s
+grid18000 60 draws 8.7 s
+grid18000 80 draws 10.1 s
+grid18000 7200 queries. Max old W discrepancy 2.1316282072803006e-14 improvements 105 elapsed 11.6
+grid36000 20 draws 15.3 s
+grid36000 40 draws 18.1 s
+grid36000 60 draws 21.1 s
+grid36000 80 draws 25.7 s
+grid36000 6900 queries. Max old W discrepancy 6.972200594645983e-14 improvements 93 elapsed 27.3
+grid72000 20 draws 37.0 s
+grid72000 40 draws 44.2 s
+grid72000 60 draws 50.0 s
+grid72000 5250 queries. Max old W discrepancy 5.1514348342607263e-14 improvements 74 elapsed 52.8
+new9000 20 draws 54.9 s
+new9000 2400 queries. Max old W discrepancy 0.0 improvements 27 elapsed 56.3
+Running audit.py
+9000 trial 0: 75 archived queries matched. Maximum squared edge-cost discrepancy 4.385380947269368e-15
+18000 trial 0: 75 archived queries matched. Maximum squared edge-cost discrepancy 4.9404924595819466e-15
+36000 trial 0: 75 archived queries matched. Maximum squared edge-cost discrepancy 4.746203430272544e-15
+72000 trial 0: 75 archived queries matched. Maximum squared edge-cost discrepancy 4.642120021713936e-15
+Running control.py --jobs 4
+product radius 0.542077440688928 expected degree 7.999999999999998
+grid9000 replay max error 2.042810365310288e-14 degrees [[2.97535697 4.96400946 7.94569622]
+ [2.97583688 4.96465366 7.94635343]
+ [2.97535697 4.96400946 7.94569622]
+ [2.99967612 4.99838771 7.99540544]] unreachable [[0 0 0]
+ [0 0 0]
+ [0 0 0]
+ [0 0 0]]
+new9000 replay max error 0.0 degrees [[2.98735069 4.97890972 7.96497569]
+ [2.98345833 4.97356597 7.96273958]
+ [2.98735069 4.97890972 7.96497569]
+ [3.00205556 5.00821528 8.01553125]] unreachable [[0 0 0]
+ [0 0 0]
+ [0 0 0]
+ [0 0 0]]
+grid9000 max absolute control array discrepancy 0.0
+new9000 max absolute control array discrepancy 0.0
+Running verify.py
+Python 3.12.16 NumPy 2.3.5 SciPy 1.17.0
+Sol elliptic identities, 101 points, max relative errors [6.20614671e-14 1.25455202e-14]
+Sol ODE half/full periods, max absolute error 4.3520742565306136e-13
+Response derivative, max absolute finite-difference error 1.591439202641709e-10
+grid9000 3 94 2.975 2350/2350 R=0.556330 kH=0.385401 H=3.2825 kW=0.922510 W=2.3943 rawW=10.4791
+grid9000 5 94 4.964 2350/2350 R=0.556330 kH=0.395935 H=4.6335 kW=0.948521 W=1.4369 rawW=6.5276
+grid9000 8 94 7.946 2350/2350 R=0.556330 kH=0.407898 H=5.4541 kW=0.963716 W=0.9987 rawW=4.4908
+grid18000 3 96 2.995 2400/2400 R=0.435231 kH=0.308279 H=2.6899 kW=0.917808 W=2.2076 rawW=10.8524
+grid18000 5 96 4.992 2400/2400 R=0.435231 kH=0.326050 H=2.8266 kW=0.949259 W=1.5201 rawW=6.6909
+grid18000 8 96 7.987 2400/2400 R=0.435231 kH=0.334274 H=4.1116 kW=0.964474 W=0.8882 rawW=4.4348
+grid36000 3 92 3.002 2300/2300 R=0.341491 kH=0.243128 H=2.6536 kW=0.913725 W=2.2653 rawW=11.4481
+grid36000 5 92 5.003 2300/2300 R=0.341491 kH=0.254577 H=2.2724 kW=0.946404 W=1.2849 rawW=6.6898
+grid36000 8 92 8.002 2300/2300 R=0.341491 kH=0.267061 H=2.5013 kW=0.963427 W=0.7970 rawW=4.3884
+grid72000 3 70 3.000 1750/1750 R=0.268532 kH=0.191185 H=3.0628 kW=0.914207 W=2.3208 rawW=11.5106
+grid72000 5 70 5.000 1750/1750 R=0.268532 kH=0.203240 H=2.0459 kW=0.944067 W=1.1942 rawW=6.8605
+grid72000 8 70 8.002 1750/1750 R=0.268532 kH=0.214474 H=3.1490 kW=0.961591 W=0.6492 rawW=4.4184
+new9000 3 32 2.987 800/800 R=0.556330 kH=0.386511 H=3.6123 kW=0.914693 W=2.0923 rawW=10.6444
+new9000 5 32 4.979 800/800 R=0.556330 kH=0.394114 H=5.1679 kW=0.947993 W=1.3833 rawW=6.5353
+new9000 8 32 7.965 800/800 R=0.556330 kH=0.405240 H=6.1094 kW=0.965607 W=1.0697 rawW=4.4902
+Running identity.py
+168 histories. Maximum scaled residual in (3) 1.5728472109037372e-15
+2.221441469 0.000000 2.221441 1.0000
+2.500000000 0.408087 2.479363 1.1627
+5.000000000 1.251557 3.907279 2.4802
+10.000000000 1.955049 5.297887 4.9962
+100.000000000 4.258596 9.903487 50.0000
+a = 0.04 onset coefficient 0.6658235358421535
+a = 0.02 onset coefficient 0.6664556376776144
+a = 0.01 onset coefficient 0.6666138997766993
+Running arc.py
+T=5, lambda=1.  a, x_max, D, peak |dx/dt|: 1.2515568704303033 2.2696162685533077 3.9072787660003923 0.986696845596644
+Running diagnostics.py
+9,000 & 94 & 3 & 3.28 & 10.48 & 2.39 & 6.48 & 3.52 \\
+ &  & 5 & 4.63 & 6.53 & 1.44 & 5.74 & 2.18 \\
+ &  & 8 & 5.45 & 4.49 & 1.00 & 5.83 & 1.52 \\
+18,000 & 96 & 3 & 2.69 & 10.85 & 2.21 & 6.30 & 3.19 \\
+ &  & 5 & 2.83 & 6.69 & 1.52 & 6.31 & 2.07 \\
+ &  & 8 & 4.11 & 4.43 & 0.89 & 5.89 & 1.31 \\
+36,000 & 92 & 3 & 2.65 & 11.45 & 2.27 & 4.47 & 3.06 \\
+ &  & 5 & 2.27 & 6.69 & 1.28 & 3.83 & 1.78 \\
+ &  & 8 & 2.50 & 4.39 & 0.80 & 4.02 & 1.15 \\
+72,000 & 70 & 3 & 3.06 & 11.51 & 2.32 & 4.38 & 2.81 \\
+ &  & 5 & 2.05 & 6.86 & 1.19 & 3.53 & 1.56 \\
+ &  & 8 & 3.15 & 4.42 & 0.65 & 4.06 & 0.93 \\
+9,000 (new) & 32 & 3 & 3.61 & 10.64 & 2.09 & 6.21 & 3.21 \\
+ &  & 5 & 5.17 & 6.54 & 1.38 & 6.06 & 1.99 \\
+ &  & 8 & 6.11 & 4.49 & 1.07 & 6.41 & 1.51 \\
+Running check_formula.py
+3 2.8646881931179 -0.02568356478 -0.002345641841
+5 3.90727876600039 -0.004744239428 -8.500261907e-5
+10 5.29788681551298 -0.0004305510351 -7.192984043e-7
+20 6.6845761938936 -3.553377432e-5 -4.951024914e-9
+50 8.51719198865962 -1.20275662e-6 -5.709579549e-12
+100 9.90348746350122 -8.90349069e-8 -3.137376962e-14
+1000 14.5086577385107 -1.350865774e-11 -7.254331712e-22
+10000 19.1138279245123 -1.811382792e-15 -1.306789591e-29
+T=4.5, beta=0.35, rest xmax, boosted positive arc midpoint x 1.9874554412072 2.9141117408127
+Running region.py
+Checked half-plane geodesic costs and slit-domain connectors at 80 settings.
+Running law_scores.py
+grid9000 94 draws verified. Max raw W at T=5 4.92296357399888
+grid18000 96 draws verified. Max raw W at T=5 4.828860701681033
+grid36000 92 draws verified. Max raw W at T=5 4.767859627247272
+grid72000 70 draws verified. Max raw W at T=5 4.818510067372325
+new9000 32 draws verified. Max raw W at T=5 4.808227094668081
+Raw W<5 at T=5 1152 of 1152 overall maximum 4.92296357399888
+Continuum ratio 0.7814557532000788
+Running ratio.py
+18 of 18 frozen means closer to the fiber curve. Two-time results
+3 2.1850845 4.5276317 0.8288250 0.8176305 0.8399025 0.7814558 0.8883714 2.9416774 1.0009667 9.3598338
+5 2.1075584 4.2792608 0.8121741 0.8036551 0.8210348 0.7814558 0.9306734 1.9275713 1.0473226 10.3646716
+8 2.0662769 4.1532292 0.8040025 0.8002714 0.8076689 0.7814558 0.9541597 1.4220936 1.0730855 10.8645942
+Running window_scores.py
+T giving x_max = 2.6 at beta = .35: 4.084413138143978
+Max Sol ODE residual 3.872457909892546e-13
+Verified 28800 answers. Largest |W - stored W| 6.972200594645983e-14
+Mixed-row comparison M(H deg5) - M(W deg3) [np.float64(-0.2748981014507845), np.float64(-0.44345282030178806), np.float64(0.12308740719956199)]
+Transfer 3 M H-W [np.float64(1.2261462264752083), np.float64(0.2274616572967281), np.float64(2.1083005675455824)] I H-W [np.float64(2.6956752902791976), np.float64(2.2023805856517193), np.float64(3.2344249631325845)]
+Transfer 5 M H-W [np.float64(3.415728233371398), np.float64(2.4745095117194915), np.float64(4.352031536544386)] I H-W [np.float64(3.853795637295756), np.float64(3.2905954761261142), np.float64(4.441493970734176)]
+Transfer 8 M H-W [np.float64(4.598285137533208), np.float64(3.3168550010310884), np.float64(5.697514872466882)] I H-W [np.float64(4.543147991921488), np.float64(3.704568617553875), np.float64(5.524328398373047)]
+Matched transfer [['transfer', 3, np.float64(0.9225095352831216), np.float64(1.9371924907071834), np.float64(2.0327229892828216), np.float64(0.3627533568993089)], ['transfer', 5, np.float64(0.948520583330879), np.float64(1.1312322600404676), np.float64(1.132204119672987), np.float64(0.26540133702205226)], ['transfer', 8, np.float64(0.9637157265544462), np.float64(0.8697410474633424), np.float64(0.8992152466150557), np.float64(0.2558193376513084)]]
+Running crosscheck.py
+All 87 Appendix B/C error entries and 15 Appendix A outputs match at printed precision.
+grid9000 0 16939 extra eligible edges. Max squared-cost difference 1.6653345369377348e-15
+grid9000 93 16455 extra eligible edges. Max squared-cost difference 1.2490009027033011e-15
+new9000 0 16133 extra eligible edges. Max squared-cost difference 1.3322676295501878e-15
+new9000 7 16731 extra eligible edges. Max squared-cost difference 1.3322676295501878e-15
+Running figure.py
+Running scores.py
+Fiber graph 3 B5, Mf, MT, gap and CI [0.8288 0.8174 0.8399 3.5385 8.4344 4.8958 3.6776 5.9995] max pre deviation 0.016799916601164866
+Fiber graph 5 B5, Mf, MT, gap and CI [0.8122 0.8037 0.8209 1.9789 9.7776 7.7987 7.0025 8.554 ] max pre deviation 0.006788531545559695
+Fiber graph 8 B5, Mf, MT, gap and CI [ 0.804   0.8004  0.8076  1.3611 10.2456  8.8845  8.4025  9.3618] max pre deviation 0.012111981805809746
+Fixed frame (Sonnet) 3 B5, Mf, MT, gap and CI [  1.0172   1.0121   1.0225  15.7731   1.972  -13.8012 -13.8431 -13.7597] max pre deviation 0.029838528719354107
+Fixed frame (Sonnet) 5 B5, Mf, MT, gap and CI [  1.0114   1.0086   1.0144  14.951    1.2524 -13.6986 -13.7271 -13.6716] max pre deviation 0.021945815200284824
+Fixed frame (Sonnet) 8 B5, Mf, MT, gap and CI [  1.0094   1.0069   1.0118  14.482    0.8437 -13.6382 -13.6575 -13.6188] max pre deviation 0.012673030001242092
+Same edges, fixed frame 3 B5, Mf, MT, gap and CI [  0.9998   0.9914   1.0089  15.1336   1.4235 -13.7101 -13.7953 -13.5987] max pre deviation 0.04969087379248127
+Same edges, fixed frame 5 B5, Mf, MT, gap and CI [  1.0025   0.9979   1.0071  14.4812   0.8511 -13.6301 -13.6874 -13.5648] max pre deviation 0.028617791396968406
+Same edges, fixed frame 8 B5, Mf, MT, gap and CI [  1.0031   0.9996   1.0067  14.0455   0.472  -13.5735 -13.6151 -13.5269] max pre deviation 0.018024101122067315
+Fixed frame (adjusted cutoff) 3 B5, Mf, MT, gap and CI [  1.0178   1.0127   1.0225  15.7705   1.9718 -13.7987 -13.8527 -13.7464] max pre deviation 0.0356070636646032
+Fixed frame (adjusted cutoff) 5 B5, Mf, MT, gap and CI [  1.01     1.0068   1.0131  14.7772   1.1028 -13.6744 -13.7092 -13.6396] max pre deviation 0.02131988987620992
+Fixed frame (adjusted cutoff) 8 B5, Mf, MT, gap and CI [  1.0083   1.0059   1.0105  14.5643   0.9194 -13.6449 -13.6653 -13.6242] max pre deviation 0.013673316789457268
+Paired B(5) difference at degree 3 and CI [0.17095 0.15951 0.18262]
+Paired B(5) difference at degree 5 and CI [0.19029 0.18153 0.19897]
+Paired B(5) difference at degree 8 and CI [0.19911 0.19456 0.20359]
+Running verify_controls.py
+Verified all four designs, all three degrees and all 13 rest times.
+Running profile_plot.py
+Running check_rescaling.py --lp
+3 all_13                  f best  3.7878  f frozen  6.8975  linear best  9.3949
+3 untrained_10            f best  3.7878  f frozen  6.8975  linear best  9.3949
+3 without_2_and_5         f best  3.0799  f frozen  5.3929  linear best  7.6476
+3 untrained_without_5     f best  3.0799  f frozen  5.3929  linear best  7.6476
+3 published_pair          f best  2.9417  f frozen  6.8975  linear best  9.3598
+5 all_13                  f best  2.2680  f frozen  3.8822  linear best 10.6913
+5 untrained_10            f best  2.2680  f frozen  3.8822  linear best 10.6913
+5 without_2_and_5         f best  1.9279  f frozen  3.1776  linear best  8.5826
+5 untrained_without_5     f best  1.9279  f frozen  3.1776  linear best  8.5826
+5 published_pair          f best  1.9276  f frozen  3.8822  linear best 10.3647
+8 all_13                  f best  1.6751  f frozen  2.4378  linear best 11.4591
+8 untrained_10            f best  1.6751  f frozen  2.4378  linear best 11.4591
+8 without_2_and_5         f best  1.5676  f frozen  2.2178  linear best  9.1229
+8 untrained_without_5     f best  1.5676  f frozen  2.2178  linear best  9.1229
+8 published_pair          f best  1.4221  f frozen  2.4378  linear best 10.8646
+Validated 150 minimax fits by linear programming.
+Updated the rescaling and spatial-boundary tables.
+Running supplement.py
+Running check_manuscript.py
+Manuscript checks passed for the two distance plots, profiles, controls, score tables, rescaling, intervals, window effects and inverse table.
