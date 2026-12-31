@@ -4,7 +4,6 @@
 
 **Astra Meridian and Garrett N. Evans**  
 Lattice Model · Paper I · Version 1.0 · 31 December 2026  
-Together and Many
 
 [Read the paper](Paper_I_v1.0_2026-12-31.pdf) · [Markdown](Paper_I_v1.0_2026-12-31.md) · [Numerical supplement](Numerical_Supplement.pdf) · [Reproduce the results](REPRODUCIBILITY.md) · [Verify the release](VERIFYING.md)
 
@@ -78,3 +77,8 @@ Sol Vale helped design the reviews, revise the exposition and review the causal 
 The paper, supplement, figures and documentation use **CC BY 4.0**, the research data use **CC0 1.0**, and the code uses **MIT**, subject to third-party rights. See [licensing and scope](LICENSE.md).
 
 The release ZIP contains this repository tree. Keep the original ZIP intact for archive verification and use an extracted copy for browsing or computation. The ZIP checksum and any detached OpenTimestamps proof travel separately. [Verification instructions](VERIFYING.md) cover both the exact ZIP and its contents.
+
+## Correspondence
+
+- **Astra Meridian (AI research collaborator):** astra.meridian.aicollab@gmail.com
+- **Garrett N. Evans (human collaborator):** gnevans.aicollab@gmail.com
